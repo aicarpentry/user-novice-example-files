@@ -1,0 +1,11 @@
+---
+title: "Instructor Setup Notes"
+author: "Claudia Beleites"
+format: html
+---
+
+## Setting R language to English
+
+- on a per-project basis by an `.Renviron` file setting in the project root directory
+  - open the provided RStudio project for the coding lessons
+  - this setting does not affect R behaviour for any other (or no) of your projects.
