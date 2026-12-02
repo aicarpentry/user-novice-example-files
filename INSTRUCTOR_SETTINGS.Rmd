@@ -1,0 +1,72 @@
+---
+title: "Instructor Setup Notes"
+author: "Claudia Beleites"
+format: html
+---
+
+## Setting R language to English
+
+- on a per-project basis by an `.Renviron` file setting in the project root directory
+  - open the provided RStudio project for the coding lessons
+  - this setting does not affect R behaviour for any other (or no) of your projects.
+
+## Setting the RStudio theme to Textmate with strongly colored "Rainbow" parenteses/curly/square brackets
+
+- **These settings change overall RStudio behaviour!** Make sure you know/save your personal preferences before applying.
+- Textmate is the default theme
+  - textmate-zebra.rstheme has additional settings for higher contrast rainbow parentheses. Colors see below.
+  - Install & immediately enable it using package **rstudioapi**:
+    ```{r, eval = FALSE}
+    rstudioapi::addTheme("textmate-zebra.rstheme", apply = TRUE)
+    ```
+  - Install it either via  Tools -> Global Options -> Appearance -> Add...  
+    then apply by selecting "Textmate Zebra"
+  - Rainbow coloring for parentheses needs to be switched on separately:
+    - this is a global option stored in file `rstudio-prefs.json` in the RStudio config directory  
+      (e.g. in `~/.config/rstudio/` on Mac/Linux or `AppData/Roaming/RStudio/` on Windows.)
+    - via **rstudioapi** call to switch on the global option:
+    ```{r, eval = FALSE}
+    rstudioapi::writeRStudioPreference("rainbow_parentheses", TRUE)
+    ```
+    - via Tools -> Global Options -> Code -> Display, section Syntax (last option in the tab)
+    - or via command palette: Shift+Crtl+p then "rain" 
+      allows to toggle for current file only or toggle the setting
+
+## Notes about rainbow parentheses and R's `[[]]`
+
+- Rainbow colors work as expected for single parentheses, square or curly brackets.
+- But R also knows double-square-brackets `[[]]` (implemented as a function `[[()`)
+  - These will get *different* colors in the rainbow coloring mode.
+    ```{r, eval = FALSE}
+    x[[]]
+    ```
+  -  That is maybe unexpected, since these double square brackets are only a single function name/operator. 
+  - But it may also be helpful to avoid non-matching typos/missing closing brackets.
+  - (so, unclear whether more feature or more bug)
+  - Side note: R (independent of RStudio) needs the opening double square brackets together: `[[`, but allows space between the closing ones:
+    ```{r}
+    a <- list(b = 7)
+    a [[1 ] ]
+    ```
+  
+## The colors
+
+```{r}
+colors <- c(
+  "#0000A0",
+  "#e00000",
+  "#007000",
+  "#007CA0",
+  "#B35806",
+  "#7B3294",
+  "#817000" 
+)
+
+library(colorspace)
+contrast_ratio(colors, "#FFFFFF")
+swatchplot(colors, cvd=TRUE)
+```
+See them in action by viewing this in the RStudio editor:
+```{r, eval = FALSE}
+(((((((((())))))))))
+```
